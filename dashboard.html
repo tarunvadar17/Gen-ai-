@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Engineering Study for Text-to-Image Models</title>
+<style>
+  body { font-family: system-ui, "Segoe UI", Arial, sans-serif; margin: 0; background: #f6f7f9; color: #1d2330; }
+  header { background: #1d2330; color: #fff; padding: 24px 32px; }
+  header h1 { margin: 0; font-size: 24px; }
+  header .sub { opacity: .8; margin-top: 6px; font-size: 14px; }
+  main { padding: 16px 32px 40px; max-width: 1280px; margin: auto; }
+  h2 { margin-top: 36px; border-bottom: 2px solid #dde1e8; padding-bottom: 6px; }
+  h3 { margin: 28px 0 10px; font-size: 16px; }
+  .banner { padding: 14px 18px; border-radius: 8px; margin: 18px 0; font-size: 14px; line-height: 1.55; }
+  .sim { background: #fff4d6; border: 1px solid #e8c766; }
+  .real { background: #e4f5ea; border: 1px solid #7cc596; }
+  table { border-collapse: collapse; width: 100%; background: #fff; font-size: 14px; border-radius: 8px; overflow: hidden; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #e6e9ef; text-align: right; }
+  th { background: #eef1f6; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  figure { margin: 0 0 18px; background: #fff; padding: 12px; border-radius: 8px; }
+  figure img { width: 100%; }
+  figcaption { font-size: 13px; color: #555; margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  .card { background: #fff; border-radius: 8px; padding: 8px; font-size: 12px; }
+  .card img { width: 100%; border-radius: 4px; display: block; }
+  .card b { display: block; margin: 6px 0 2px; font-size: 13px; }
+  ol li, ul li { margin: 7px 0; line-height: 1.5; font-size: 15px; }
+  code { background: #eef1f6; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Prompt Engineering Study for Text-to-Image Models</h1>
+  <div class="sub">30 base prompts · 9 configurations · 270 images · generated 2026-11-29 07:38</div>
+</header>
+<main>
+  <div class="banner sim"><b>SIMULATED RUN.</b> Images are synthetic placeholders and timings come from a cost model. Visual effects were programmed into the demo backend so the pipeline can be shown end to end; they are <b>not</b> experimental findings. Run with <code>--mode real</code> on a GPU machine for the actual Stable Diffusion study.</div>
+
+  <h2>1. Summary by configuration</h2>
+  <p style="font-size:14px;color:#555">Mean ± standard deviation across prompts. Δ columns are paired differences from the baseline configuration, ± standard error.</p>
+  <table>
+    <tr><th>Configuration</th><th>Factor varied</th><th>n</th><th>CLIP score</th><th>Aesthetic (0–10)</th><th>Time / image (s)</th><th>Δ aesthetic</th><th>Δ CLIP</th></tr>
+    <tr><td>baseline</td><td>baseline</td><td>30</td><td>—</td><td>9.25 ± 0.25</td><td>1.44 ± 0.04</td><td>—</td><td>—</td></tr>
+<tr><td>mod_detailed</td><td>modifier</td><td>30</td><td>—</td><td>9.25 ± 0.25</td><td>1.44 ± 0.04</td><td>0.00 ± 0.00</td><td>—</td></tr>
+<tr><td>mod_cinematic</td><td>modifier</td><td>30</td><td>—</td><td>9.25 ± 0.25</td><td>1.44 ± 0.04</td><td>0.00 ± 0.00</td><td>—</td></tr>
+<tr><td>mod_pastel</td><td>modifier</td><td>30</td><td>—</td><td>9.25 ± 0.25</td><td>1.44 ± 0.04</td><td>0.00 ± 0.00</td><td>—</td></tr>
+<tr><td>negative</td><td>negative prompt</td><td>30</td><td>—</td><td>9.15 ± 0.28</td><td>1.44 ± 0.04</td><td>-0.11 ± 0.01</td><td>—</td></tr>
+<tr><td>guidance_3.5</td><td>guidance scale</td><td>30</td><td>—</td><td>9.04 ± 0.24</td><td>1.34 ± 0.04</td><td>-0.21 ± 0.00</td><td>—</td></tr>
+<tr><td>guidance_12</td><td>guidance scale</td><td>30</td><td>—</td><td>9.45 ± 0.24</td><td>1.55 ± 0.05</td><td>0.19 ± 0.01</td><td>—</td></tr>
+<tr><td>steps_10</td><td>inference steps</td><td>30</td><td>—</td><td>9.57 ± 0.16</td><td>0.58 ± 0.02</td><td>0.32 ± 0.02</td><td>—</td></tr>
+<tr><td>steps_50</td><td>inference steps</td><td>30</td><td>—</td><td>9.10 ± 0.30</td><td>2.88 ± 0.09</td><td>-0.15 ± 0.01</td><td>—</td></tr>
+  </table>
+
+  <h2>2. Charts</h2>
+  <figure><img src="charts/aesthetic.png" alt="Aesthetic-heuristic score"><figcaption>Aesthetic-heuristic score</figcaption></figure><figure><img src="charts/aesthetic_delta.png" alt="Aesthetic change vs baseline"><figcaption>Aesthetic change vs baseline</figcaption></figure><figure><img src="charts/time.png" alt="Generation time"><figcaption>Generation time</figcaption></figure>
+
+  <h2>3. Observations</h2>
+  <ul><li>These values come from a simulated run and are not experimental findings.</li>
+<li>Largest aesthetic-heuristic change from baseline: steps_10 (+0.32 ± 0.02 standard error, across 30 prompts).</li>
+<li>None of the three prompt modifiers changed the aesthetic score in this run.</li>
+<li>Adding the negative prompt changes the aesthetic score by -0.11 (± 0.01).</li>
+<li>Guidance 3.5 vs 7.5 changes it by -0.21; guidance 12 vs 7.5 by +0.19.</li>
+<li>Fastest configuration: steps_10 (0.58 s per image); slowest: steps_50 (2.88 s).</li>
+<li>Going from 10 to 50 inference steps multiplies time per image by 5.0x.</li>
+<li>CLIP alignment was not computed in this run (requires --mode real with CLIP installed).</li></ul>
+
+  <h2>4. Image gallery</h2>
+  <p style="font-size:14px;color:#555">First three base prompts, every configuration. Captions show the aesthetic-heuristic score and generation time.</p>
+  <h3>Prompt 1: a red fox sitting in a snowy forest</h3><div class="grid"><div class="card"><img src="images/p01_baseline.jpg" alt="baseline"><b>baseline</b>aes 9.12 · 1.39 s</div><div class="card"><img src="images/p01_mod_detailed.jpg" alt="mod_detailed"><b>mod_detailed</b>aes 9.12 · 1.39 s</div><div class="card"><img src="images/p01_mod_cinematic.jpg" alt="mod_cinematic"><b>mod_cinematic</b>aes 9.12 · 1.39 s</div><div class="card"><img src="images/p01_mod_pastel.jpg" alt="mod_pastel"><b>mod_pastel</b>aes 9.12 · 1.39 s</div><div class="card"><img src="images/p01_negative.jpg" alt="negative"><b>negative</b>aes 8.99 · 1.39 s</div><div class="card"><img src="images/p01_guidance_3.5.jpg" alt="guidance_3.5"><b>guidance_3.5</b>aes 8.91 · 1.29 s</div><div class="card"><img src="images/p01_guidance_12.jpg" alt="guidance_12"><b>guidance_12</b>aes 9.31 · 1.49 s</div><div class="card"><img src="images/p01_steps_10.jpg" alt="steps_10"><b>steps_10</b>aes 9.49 · 0.55 s</div><div class="card"><img src="images/p01_steps_50.jpg" alt="steps_50"><b>steps_50</b>aes 8.94 · 2.77 s</div></div>
+<h3>Prompt 2: a futuristic city skyline at night</h3><div class="grid"><div class="card"><img src="images/p02_baseline.jpg" alt="baseline"><b>baseline</b>aes 9.52 · 1.42 s</div><div class="card"><img src="images/p02_mod_detailed.jpg" alt="mod_detailed"><b>mod_detailed</b>aes 9.52 · 1.42 s</div><div class="card"><img src="images/p02_mod_cinematic.jpg" alt="mod_cinematic"><b>mod_cinematic</b>aes 9.52 · 1.42 s</div><div class="card"><img src="images/p02_mod_pastel.jpg" alt="mod_pastel"><b>mod_pastel</b>aes 9.52 · 1.42 s</div><div class="card"><img src="images/p02_negative.jpg" alt="negative"><b>negative</b>aes 9.46 · 1.42 s</div><div class="card"><img src="images/p02_guidance_3.5.jpg" alt="guidance_3.5"><b>guidance_3.5</b>aes 9.30 · 1.32 s</div><div class="card"><img src="images/p02_guidance_12.jpg" alt="guidance_12"><b>guidance_12</b>aes 9.73 · 1.53 s</div><div class="card"><img src="images/p02_steps_10.jpg" alt="steps_10"><b>steps_10</b>aes 9.73 · 0.57 s</div><div class="card"><img src="images/p02_steps_50.jpg" alt="steps_50"><b>steps_50</b>aes 9.43 · 2.85 s</div></div>
+<h3>Prompt 3: a bowl of ramen on a wooden table</h3><div class="grid"><div class="card"><img src="images/p03_baseline.jpg" alt="baseline"><b>baseline</b>aes 9.31 · 1.39 s</div><div class="card"><img src="images/p03_mod_detailed.jpg" alt="mod_detailed"><b>mod_detailed</b>aes 9.31 · 1.39 s</div><div class="card"><img src="images/p03_mod_cinematic.jpg" alt="mod_cinematic"><b>mod_cinematic</b>aes 9.31 · 1.39 s</div><div class="card"><img src="images/p03_mod_pastel.jpg" alt="mod_pastel"><b>mod_pastel</b>aes 9.31 · 1.39 s</div><div class="card"><img src="images/p03_negative.jpg" alt="negative"><b>negative</b>aes 9.20 · 1.39 s</div><div class="card"><img src="images/p03_guidance_3.5.jpg" alt="guidance_3.5"><b>guidance_3.5</b>aes 9.09 · 1.29 s</div><div class="card"><img src="images/p03_guidance_12.jpg" alt="guidance_12"><b>guidance_12</b>aes 9.52 · 1.50 s</div><div class="card"><img src="images/p03_steps_10.jpg" alt="steps_10"><b>steps_10</b>aes 9.62 · 0.56 s</div><div class="card"><img src="images/p03_steps_50.jpg" alt="steps_50"><b>steps_50</b>aes 9.16 · 2.78 s</div></div>
+
+  <h2>5. Backend</h2>
+  <p style="font-size:14px">Demo backend: synthetic images, simulated timings, no CLIP</p>
+</main>
+</body>
+</html>
